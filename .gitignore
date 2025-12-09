@@ -1,0 +1,58 @@
+# Ignore generated results
+results/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Ignore large data folder (provided externally)
+data/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.code-workspace
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.cache/
+
+# Type checkers
+.mypy_cache/
+.pytype/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Logs & temp files
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ML training artifacts
+runs/
+wandb/
+tensorboard/

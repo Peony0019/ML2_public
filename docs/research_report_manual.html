@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Modular Intelligent Trading System for Gold Futures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.body);"
+      crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+      :root {
+        --bg: #f5f3ef;
+        --paper: #ffffff;
+        --ink: #1f2430;
+        --muted: #4f5565;
+        --accent: #3f6caa;
+        --border: #d9d6cf;
+        --shadow: 0 18px 60px rgba(15, 22, 40, 0.12);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'IBM Plex Serif', 'Times New Roman', serif;
+        line-height: 1.65;
+        font-size: 17px;
+        padding: 32px;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto 64px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 56px 64px;
+        border-radius: 12px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      h1, h2, h3, h4 {
+        font-family: 'IBM Plex Sans', 'Arial', sans-serif;
+        letter-spacing: 0.01em;
+        margin-top: 32px;
+        margin-bottom: 12px;
+        color: #0f1b2f;
+      }
+      h1 { font-size: 32px; margin-bottom: 16px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 21px; }
+      p { margin: 12px 0; }
+      ul, ol { padding-left: 22px; }
+      li { margin: 6px 0; }
+      code, pre { font-family: 'IBM Plex Mono', 'Consolas', monospace; }
+      blockquote {
+        border-left: 3px solid var(--accent);
+        padding-left: 14px;
+        color: var(--muted);
+        margin: 16px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 15px;
+      }
+      th, td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th { background: #f0f3f8; }
+      .subtitle { color: var(--muted); font-size: 16px; }
+      .flowchart {
+        background: #f8f9fb;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+      }
+      .section-lead { font-weight: 600; color: #111827; }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e6eef8;
+        color: #274d7d;
+        font-size: 13px;
+        margin-right: 6px;
+      }
+      .caption { color: var(--muted); font-size: 14px; margin-top: -4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Cover Page -->
+      <section id="cover" style="text-align:center; margin-bottom:48px; padding:80px 0; background:#f8f9fb; border-radius:12px; box-shadow:0 4px 24px rgba(15,22,40,0.08); page-break-after: always;">
+        <h1 style="font-size:40px; margin-bottom:24px; color:#274d7d;">A Modular Intelligent Trading System for Gold Futures</h1>
+        <h2 style="font-size:24px; color:#3f6caa; margin-bottom:16px;">Research Report</h2>
+        <div style="font-size:18px; color:#4f5565; margin-bottom:32px;">Reinforcement Learning + LightGBM | Gold Futures (AU)</div>
+        <div style="font-size:16px; color:#111827; margin-bottom:8px;">Author: [Your Name]</div>
+        <div style="font-size:16px; color:#111827; margin-bottom:8px;">Institution: [Your Institution]</div>
+        <div style="font-size:16px; color:#111827; margin-bottom:8px;">Date: December 7, 2025</div>
+      </section>
+
+      <section id="abstract" style="page-break-after: always;">
+        <h2>Abstract</h2>
+        <p>This report presents the design, implementation, and evaluation of a modular intelligent trading system tailored for gold futures. Our work integrates both supervised learning, using LightGBM as a robust baseline, and advanced reinforcement learning through a Proximal Policy Optimization (PPO) agent. The system is built to be highly modular and configuration-driven, allowing for flexible experimentation and rapid iteration. Key features include risk-aware mechanisms such as transaction cost modeling, position bounds, and dynamic drawdown and volatility gates, all of which are essential for realistic trading scenarios. The entire workflow is engineered for full reproducibility, with automated snapshotting of configurations and comprehensive HTML reporting to ensure transparency and auditability at every stage.</p>
+        <p>The workflow begins with rigorous data validation and preprocessing, followed by feature engineering that leverages both traditional statistical indicators and modern deep learning-based extractors. We introduce a Gym-compatible <code>SimpleMarketEnv</code> environment, which supports both discrete and continuous action spaces, and offer an optional 1D-CNN feature extractor to accelerate training on GPU hardware. Command-line utilities are provided for seamless data validation, experiment orchestration, and report generation, making the system accessible to both researchers and practitioners. The experimental protocol follows a walk-forward approach: training is conducted on 2022 gold futures contracts, validation is performed on AU2305, and testing is carried out on AU2405 and AU2505. This structure is designed to rigorously assess the system's ability to generalize across different market regimes.</p>
+        <p>Our results reveal a nuanced picture of model performance. The PPO-based reinforcement learning agent demonstrates strong positive returns on the AU2505 contract, indicating its potential to capture profitable trading patterns in certain market conditions. However, the same agent exhibits negative returns on AU2305 and AU2405, underscoring the challenges of regime sensitivity and the risk of overfitting to specific historical periods. These findings highlight the importance of robust regularization strategies and the need for explicit turnover control to mitigate excessive trading and associated costs. Overall, this report not only details the technical innovations and experimental outcomes but also provides critical insights into the practical challenges of deploying intelligent trading systems in real-world financial markets.</p>
+      </section>
+
+      <!-- Table of Contents -->
+      <section id="toc" style="margin-bottom:32px; page-break-after: always;">
+        <h2>Table of Contents</h2>
+        <ol style="font-size:17px;">
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#intro">Introduction and Research Value</a></li>
+          <li><a href="#composition">Project Composition</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#design">System Design</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#training">Training and Hyperparameters</a></li>
+          <li><a href="#evaluation">Evaluation Protocol</a></li>
+          <li><a href="#experiments">Experiments</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+      </section>
+      </section>
+
+      <section id="intro">
+        <h2>1. Introduction and Research Value</h2>
+        <p>In recent years, the application of machine learning and reinforcement learning to financial markets has garnered significant attention, particularly in the domain of algorithmic trading. This report introduces a comprehensive and modular research system specifically designed for gold futures trading, aiming to bridge the gap between academic research and practical deployment. The motivation behind this work stems from the need for flexible, reproducible, and risk-aware trading frameworks that can adapt to the rapidly changing dynamics of financial markets. By integrating both supervised and reinforcement learning approaches, our system provides a robust platform for exploring a wide range of trading strategies and risk management techniques.</p>
+        <p>At the core of our system is a configuration-driven research pipeline that emphasizes modularity and transparency. Every component, from data ingestion to model evaluation, is designed to be easily configurable, enabling researchers to experiment with different settings and methodologies without extensive code modifications. The pipeline incorporates advanced features such as automated checkpointing, consolidated HTML reporting, and comprehensive logging, all of which facilitate fast iteration and thorough auditability. This level of modularity not only accelerates the research process but also ensures that results are reproducible and verifiable, which is essential for both academic rigor and real-world applicability.</p>
+        <p>Methodologically, the system combines a PPO-based reinforcement learning agent with an optional 1D-CNN feature extractor to enhance learning efficiency, especially when leveraging GPU resources. Explicit risk management is embedded throughout the workflow, with mechanisms for transaction cost modeling, position bounds, and dynamic drawdown and volatility gates. These features are critical for simulating realistic trading environments and for safeguarding against overfitting and excessive risk-taking. In addition, a supervised LightGBM baseline is implemented to provide a stable reference point for performance evaluation, allowing for meaningful comparisons between traditional and advanced machine learning techniques.</p>
+        <p>From a practical perspective, the research protocol follows a rigorous walk-forward validation scheme. Training is conducted on historical data from 2022, validation is performed on the AU2305 contract, and testing is carried out on AU2405 and AU2505. This approach is designed to expose the system to a variety of market conditions, thereby assessing its ability to generalize and adapt to new regimes. By systematically evaluating the impact of different risk controls and model configurations, the system provides valuable insights into the trade-offs between profitability, stability, and robustness. Ultimately, this research contributes to the ongoing development of intelligent trading systems that are not only effective in backtesting but also resilient in live trading environments.</p>
+              </section>
+
+      <section id="composition">
+        <h2>2. Project Composition</h2>
+        <p>The project is organized in a modular fashion to facilitate clarity, maintainability, and extensibility. Each component is responsible for a distinct aspect of the trading system, from data ingestion and preprocessing to model training, evaluation, and reporting. The codebase is structured to allow researchers to easily navigate and modify individual modules without affecting the overall workflow. This separation of concerns is crucial for collaborative development and for scaling the system to accommodate new features or alternative modeling approaches. Below, we provide a detailed overview of the main components and their roles within the project.</p>
+          <p>The following tree diagram illustrates the hierarchical structure of the codebase, highlighting the relationships between key modules and files:</p>
+          <pre><code>MachineLearning_FinalProject/
+            ├── all_in_one.ipynb
+            ├── all_in_one(add_evaluation_part).ipynb
+            ├── cfg.py
+            ├── main.py
+            ├── README.md
+            ├── util.py
+            ├── code/
+            │   ├── data_reader/
+            │   │   ├── preprocessing.py
+            │   │   └── raw_data_reader.py
+            │   ├── feature/
+            │   │   ├── controller.py
+            │   │   ├── features.py
+            │   │   ├── basic_stats/
+            │   │   │   └── volume_based_stats.py
+            │   │   └── rtn/
+            │   │       └── rtn.py
+            ├── codes/
+            │   ├── __init__.py
+            │   ├── data_reader/
+            │   │   ├── preprocessing.py
+            │   │   └── raw_data_reader.py
+            │   ├── feature/
+            │   │   ├── controller.py
+            │   │   ├── features.py
+            │   │   ├── basic_stats/
+            │   │   │   └── volume_based_stats.py
+            │   │   └── rtn/
+            │   │       └── rtn.py
+            │   └── train_model/
+            │       ├── lgb_reg.py
+            │       └── linear_reg.py
+            ├── report/
+            │   ├── report.tex
+            │   ├── report_evaluation_part/
+            │   │   └── report.tex
+            │   └── report_merged/
+            │       ├── ppt.tex
+            │       └── report.tex
+            </code></pre>
+      </section>
+
+      <section id="related">
+        <h2>3. Related Work (brief)</h2>
+        <p>Policy-gradient methods such as PPO (Schulman et al.) are widely used for execution and rebalancing under noisy rewards, with open-source exemplars including stable-baselines3 and FinRL that demonstrate end-to-end trading stacks. Risk-sensitive RL strands—CVaR or drawdown-aware objectives—motivate our in-environment volatility and drawdown gates to preserve capital. Tree boosting baselines like LightGBM/XGBoost remain strong directional classifiers in factor modeling and FinRL-LGBM baselines, providing calibrated controls against which RL gains can be judged. Drawdown-aware evaluation, transaction cost modeling, and walk-forward validation, as popularized by FinRL and mlfinlab, are necessary to mitigate overfitting and regime risk.</p>
+      </section>
+
+      <section id="data">
+        <h2>4. Data</h2>
+        <p>The data used in this research is sourced from fastbox, which provides comprehensive and high-quality AU gold futures datasets. The primary data files consist of OHLCV (Open, High, Low, Close, Volume) records stored as CSVs under <code>data/futures/</code>, with accompanying metadata in <code>data/au_futures_info*.csv</code>. This rich dataset forms the backbone of our trading system, enabling robust model training and evaluation across multiple market regimes.</p>
+        <p>To ensure data integrity and consistency, all raw CSV files are processed and normalized using the <code>src/ml_trading/data.py::load_csv</code> utility. During this stage, sentinel values such as 1.79769e308, which may indicate missing or erroneous entries, are systematically replaced with the last valid <code>last_price</code>. This approach prevents the propagation of Inf/NaN values, which could otherwise destabilize the reward calculations in reinforcement learning. All modifications and replacements are logged, and backup copies are maintained under <code>data/futures_backup_all/</code> to safeguard against data loss and to facilitate reproducibility.</p>
+        <p>The preprocessing pipeline encompasses several critical steps, including chronological sorting, handling of missing values, and optional resampling to different time intervals. Feature construction is performed using the <code>ml_trading.features</code> module, which generates a suite of statistical indicators such as z-scores, moving averages, realized volatility, and rolling return windows. These engineered features are essential for enforcing the stationarity assumptions required by most machine learning models and for enhancing the predictive power of both supervised and reinforcement learning agents.</p>
+        <p>For experimental rigor, the dataset is partitioned into distinct splits: training is conducted on AU2201–AU2303, validation on AU2308 and AU2408, and testing on AU2509. This walk-forward split is designed to expose the model to forward gaps and to assess its ability to generalize across unseen market conditions. During large-scale data concatenation, dtype warnings may arise, highlighting the importance of enforcing explicit data types for both computational efficiency and safety. Overall, the data pipeline is engineered to maximize reliability, transparency, and adaptability for future research extensions.</p>
+      </section>
+
+      <section id="design">
+        <h2>5. System Design</h2>
+        <p>The system is architected as a modular pipeline, where each stage is responsible for a specific aspect of the trading workflow. The process begins with the ingestion of raw data, which is then subjected to rigorous validation and cleaning procedures to ensure quality and consistency. Feature engineering follows, transforming the cleaned data into a set of informative indicators that serve as the foundation for both supervised and reinforcement learning models. These features are carefully designed to promote stationarity and enhance the predictive power of the models.</p>
+        <p>Once features are constructed, the pipeline advances to the signal generation stage, where both the PPO-based reinforcement learning agent and the LightGBM baseline model are employed to produce trading signals. The system is designed with stable interfaces, allowing for seamless swapping of feature sets, policy models, and risk management modules without disrupting the overall workflow. This flexibility is essential for iterative experimentation and for integrating new research advancements.</p>
+        <p>Risk management is deeply integrated into the system, with explicit controls for transaction costs, position limits, drawdown, and volatility. These mechanisms are implemented both at the environment level and within the model training routines, ensuring that the resulting strategies are not only profitable in backtests but also robust to real-world trading constraints. Turnover accounting is also included to monitor and control the frequency of trades, which is critical for managing transaction costs and slippage.</p>
+        <p>The entire pipeline is orchestrated to facilitate observability and reproducibility. Logging, checkpointing, progress tracking via JSON files, configuration snapshotting, and automated HTML report generation are all standard features. These tools enable researchers to audit experiments, reproduce results, and share findings with the broader community. The system’s modularity and transparency make it a powerful platform for both academic research and practical deployment in financial markets.</p>
+        <p>Instead of a pointwise workflow, the pipeline can be described as a continuous flow: data is validated and cleaned, features are engineered, signals are generated by both RL and baseline models, risk controls are applied, and results are backtested and reported. Each stage is designed to be independently upgradable, ensuring that improvements in one area can be rapidly integrated into the full system.</p>
+        <p>From an implementation perspective, the data and feature modules (<code>ml_trading.data</code>, <code>ml_trading.features</code>) handle all preprocessing and indicator construction. The RL agent, implemented in <code>ml_trading.rl_agent</code>, leverages PPO and supports GPU acceleration via the optional <code>TimeCNNExtractor</code>. The LightGBM baseline, found in <code>ml_trading.model</code>, is tuned with a compact grid and employs early stopping to prevent overfitting. Risk and execution logic, including cost modeling and exposure gates, are embedded throughout the pipeline, and all results are organized under a structured directory layout for easy access and analysis. The report generation script (<code>src/generate_report.py</code>) consolidates all outputs into comprehensive HTML summaries for review and dissemination.</p>
+        <p>The choice of PPO is motivated by its ability to stabilize policy updates in environments with noisy, cost-adjusted rewards. Its architecture is sample-efficient and well-suited for single-symbol trading windows, with the option to extend to longer sequences using GPU acceleration. LightGBM is selected as a baseline due to its strong performance as a directional classifier, its ability to provide calibrated probabilities, and its efficiency in training and inference. Together, these models form a robust foundation for exploring advanced trading strategies in gold futures markets.</p>
+      </section>
+
+      <section id="methods">
+        <h2>6. Methods</h2>
+        <p>The methodological foundation of this research is built upon a combination of reinforcement learning and supervised learning, each carefully tailored to address the unique challenges of financial time series prediction and trading. The reinforcement learning component is centered on the Proximal Policy Optimization (PPO) algorithm, which is implemented using a flexible policy architecture. By default, the system employs an <code>MlpPolicy</code>, but it also supports a <code>gpu-1dcnn</code> preset that leverages the <code>TimeCNNExtractor</code> for enhanced feature extraction and accelerated training on GPU hardware. The custom <code>SimpleMarketEnv</code> environment is designed to accommodate both discrete and continuous action spaces, providing a realistic simulation of trading dynamics. Rewards are defined as profit and loss (PnL) net of transaction costs, ensuring that the agent learns to optimize for real-world profitability rather than theoretical gains. To further enhance training stability and efficiency, the environment supports vectorized execution via Dummy or Subproc wrappers, and all training runs are meticulously tracked with checkpoints, evaluation hooks, and progress logs. The results of each experiment are systematically recorded in dedicated report directories, enabling thorough post-hoc analysis and reproducibility.</p>
+        <p>In parallel, the supervised learning baseline is constructed using LightGBM, a state-of-the-art gradient boosting framework renowned for its performance on tabular data. The LightGBM model is trained using a compact parameter grid, with early stopping callbacks based on validation logloss to prevent overfitting and to ensure that the best iteration is preserved. All hyperparameters and training configurations are stored in <code>configs/lgbm_params.json</code>, supporting full reproducibility and transparency. The use of calibrated probabilities from LightGBM provides a valuable control for attributing performance gains to either dynamic RL execution or static classification, and serves as a benchmark for evaluating the added value of reinforcement learning in this context.</p>
+        <p>Reward shaping and risk management are integral to the system’s design. The reward function is formulated as the product of position and price change, optionally scaled by a <code>reward_scale</code> parameter to adjust sensitivity. Transaction costs are modeled explicitly through the <code>transaction_cost_bps</code> parameter, which penalizes excessive turnover and encourages the agent to trade efficiently. Advanced risk controls are implemented within the environment: a volatility gate automatically flattens positions when realized volatility exceeds a specified quantile, while a drawdown cap triggers exposure reduction if cumulative returns breach a predefined threshold. These mechanisms are embedded directly in the <code>SimpleMarketEnv.step()</code> method and are surfaced to the agent via the <code>info</code> dictionary, ensuring that risk management is an active part of the learning process. Planned enhancements include additional turnover penalties and action regularization terms to further align the agent’s incentives with practical trading objectives.</p>
+        <p>Stability and robustness are further promoted through a series of best practices in data preprocessing and model training. All input features are z-scored within each window to mitigate scale drift and to standardize the learning environment. Actions are clipped or squashed as needed to prevent pathological leverage and to maintain realistic trading behavior. Conservative learning rates and entropy coefficients are chosen to avoid premature convergence and to encourage sufficient exploration. Throughout training, key metrics such as episode length, mean reward, and cost-adjusted returns are continuously monitored, providing early warnings of divergence and facilitating timely intervention. Together, these methodological choices create a rigorous and adaptable framework for developing and evaluating intelligent trading strategies in complex financial markets.</p>
+      </section>
+
+      <section id="training">
+        <h2>7. Training and Hyperparameters</h2>
+        <p>The training process for both the PPO agent and the LightGBM baseline is governed by a comprehensive set of hyperparameters, each carefully selected to balance learning efficiency, model robustness, and risk control. These hyperparameters are configured via environment variables or command-line arguments in <code>scripts/run_full_experiment.py</code>, and all settings are automatically persisted to <code>results/.../ppo_params.json</code> for reproducibility. The following table summarizes the key hyperparameters used in this study, along with their roles and typical values:</p>
+        <table>
+          <thead>
+            <tr><th>Parameter</th><th>Description</th><th>Typical Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>timesteps</td><td>Total training steps for PPO agent</td><td>200,000 – 250,000</td></tr>
+            <tr><td>n_steps</td><td>Steps per environment update</td><td>2048</td></tr>
+            <tr><td>batch_size</td><td>Batch size for PPO updates</td><td>256</td></tr>
+            <tr><td>gamma</td><td>Discount factor for future rewards</td><td>0.99</td></tr>
+            <tr><td>gae_lambda</td><td>GAE (Generalized Advantage Estimation) lambda</td><td>0.95</td></tr>
+            <tr><td>clip_range</td><td>PPO clipping range</td><td>0.2</td></tr>
+            <tr><td>vf_coef</td><td>Value function loss coefficient</td><td>0.5</td></tr>
+            <tr><td>ent_coef</td><td>Entropy regularization coefficient</td><td>0.01</td></tr>
+            <tr><td>n_envs</td><td>Number of parallel environments</td><td>1</td></tr>
+            <tr><td>device</td><td>Training device (CPU/GPU)</td><td>cuda</td></tr>
+            <tr><td>transaction_cost_bps</td><td>Transaction cost in basis points</td><td>1e-4 – 5e-4</td></tr>
+            <tr><td>reward_scale</td><td>Reward scaling factor</td><td>1.0</td></tr>
+            <tr><td>enable_vol_gate</td><td>Enable volatility gate</td><td>True</td></tr>
+            <tr><td>vol_gate_quantile</td><td>Quantile threshold for volatility gate</td><td>0.95</td></tr>
+            <tr><td>max_drawdown_cap</td><td>Maximum allowed drawdown</td><td>-0.2</td></tr>
+            <tr><td>window</td><td>Feature window size</td><td>16</td></tr>
+            <tr><td>preset</td><td>Model preset (cpu-mlp, mlp-big, gpu-1dcnn)</td><td>gpu-1dcnn</td></tr>
+          </tbody>
+        </table>
+        <p>These hyperparameters are tuned to optimize both learning performance and risk management. The use of different presets allows for flexible adaptation to available hardware and desired model complexity. All configurations are documented and snapshotted for each experiment, ensuring that results are fully reproducible and comparable across different runs.</p>
+      </section>
+
+      <section id="evaluation">
+        <h2>8. Evaluation Protocol</h2>
+        <h3>8.1 Metrics</h3>
+        <p>Cumulative return follows $R_{tot} = \prod_t (1 + r_t) - 1$; volatility is $\sigma = \sqrt{\text{Var}(r_t)} \times \sqrt{\text{annualization}}$; Sharpe is $\text{Sharpe} = \dfrac{\mathbb{E}[r_t] \times \sqrt{\text{annualization}}}{\sigma + \epsilon}$; Max Drawdown is $\max_t \left( \dfrac{\text{peak}_t - \text{equity}_t}{\text{peak}_t} \right)$; CVaR@95 captures expected tail loss over the worst 5% returns; and turnover sums absolute position changes, scaled by notional when relevant.</p>
+
+        <h3>8.2 Benchmarks</h3>
+        <p>Buy-and-hold and moving-average cross are included for side-by-side comparison in HTML reports.</p>
+
+        <h3>8.3 Reporting</h3>
+        <p>Reporting is orchestrated by <code>src/generate_report.py</code>, which aggregates runs under <code>results/</code> and emits <code>results/summary_report.html</code> with per-run cards and model-level aggregates such as average Sharpe, return, and MaxDD. Sharpe and MaxDD capture risk-adjusted performance, CVaR emphasizes tail risk in leveraged futures, and turnover links directly to execution cost and impact; presenting both level (return) and shape (drawdown/vol) keeps optimization grounded in trading constraints.</p>
+      </section>
+
+      <section id="experiments">
+        <h2>9. Experiments</h2>
+        <h3>9.1 Design</h3>
+        <p>The design centers on AU gold futures, with a walk-forward split that trains on 2022 data, validates on AU2305, and tests on AU2405 and AU2505 in the earlier study. In the current run, the split shifts to train AU2201–AU2303, validate AU2308/AU2408, and test AU2509. Key hyperparameters include <code>timesteps=200000</code> (250k in the latest run), <code>window=16</code>, <code>transaction_cost_bps=1e-4</code> (now 5e-4), <code>n_envs=1</code>, <code>device=cuda</code>, and <code>reward_scale=1.0</code>. Orchestration relies on <code>scripts/run_full_experiment.py</code>, writing artifacts under <code>results/rl_split/.../</code>.</p>
+
+        <h3>9.2 Artifacts</h3>
+        <p>Artifacts include <code>reports/ppo_agent/training_summary.json</code> capturing training status, timesteps, and device, plus per-split evaluation folders holding <code>eval_summary.json</code>, <code>equity.csv</code>, and <code>trades.csv</code>. The latest run mirrors this structure for AU2308, AU2408, and AU2509.</p>
+
+        <h3>9.3 Key Results (PPO, current run: train AU2201–AU2303; val AU2308/AU2408; test AU2509; <code>timesteps=250k</code>, <code>tc_bps=5e-4</code>, <code>batch_size=256</code>, vol-gate on, dd-cap=-0.2)</h3>
+        <table>
+          <thead><tr><th>Split</th><th>final_return</th><th>total_trades</th><th>avg_reward</th><th>win_rate</th></tr></thead>
+          <tbody>
+            <tr><td>AU2308 (val)</td><td>56,871.69</td><td>2,551,132</td><td>0.0223</td><td>46.02%</td></tr>
+            <tr><td>AU2408 (val)</td><td>-27,842.50</td><td>289,239</td><td>-0.0963</td><td>48.51%</td></tr>
+            <tr><td>AU2509 (test)</td><td>78,923.67</td><td>512,832</td><td>0.1539</td><td>58.16%</td></tr>
+          </tbody>
+        </table>
+
+        <h4>9.3b Baseline Comparison (per-step metrics)</h4>
+        <p>Per-step Sharpe and CVaR are not annualized; returns are absolute PnL vs. 100k start.</p>
+        <table>
+          <thead><tr><th>Split</th><th>Model</th><th>final_return</th><th>maxdd</th><th>per-step Sharpe</th><th>CVaR@5%</th></tr></thead>
+          <tbody>
+            <tr><td>AU2308</td><td>RL (PPO)</td><td>56,872</td><td>-1.009</td><td>-1.84e-05</td><td>-2.62e-04</td></tr>
+            <tr><td>AU2308</td><td>LGBM</td><td>0</td><td>0.000</td><td>0.00</td><td>0.00</td></tr>
+            <tr><td>AU2308</td><td>Buy &amp; Hold</td><td>80</td><td>-0.00016</td><td>5.88e-04</td><td>-2.76e-07</td></tr>
+            <tr><td>AU2408</td><td>RL (PPO)</td><td>-27,842</td><td>-0.560</td><td>-7.86e-02</td><td>-4.66e-05</td></tr>
+            <tr><td>AU2408</td><td>LGBM</td><td>0</td><td>0.000</td><td>0.00</td><td>0.00</td></tr>
+            <tr><td>AU2408</td><td>Buy &amp; Hold</td><td>-11</td><td>-0.00028</td><td>-6.08e-04</td><td>-1.18e-07</td></tr>
+            <tr><td>AU2509</td><td>RL (PPO)</td><td>78,924</td><td>-1.447</td><td>1.70e-03</td><td>-8.53e-04</td></tr>
+            <tr><td>AU2509</td><td>LGBM</td><td>0</td><td>0.000</td><td>0.00</td><td>0.00</td></tr>
+            <tr><td>AU2509</td><td>Buy &amp; Hold</td><td>42</td><td>-0.00079</td><td>3.68e-04</td><td>-2.21e-07</td></tr>
+          </tbody>
+        </table>
+
+        <h3>9.4 Discussion</h3>
+        <p>Performance remains regime-sensitive: AU2408 posts a loss while AU2308 and AU2509 are positive, revealing partial transfer but vulnerability in mid-2024 conditions. Turnover exceeds 2.5 million trades on AU2308, signaling over-trading despite higher costs and gates; explicit turnover penalties or stronger costs are needed. Volatility and drawdown gates contained losses but did not curb frequency, suggesting reward shaping or action smoothing as next steps. The stronger AU2509 outcome hints the policy captures later-regime microstructure, whereas AU2408 likely differs in volatility and liquidity. Cleaning prevented sentinel spikes, but dtype enforcement would remove lingering parse overhead.</p>
+        <p>Against baselines, LGBM stays flat with zero drawdown across splits, implying the threshold strategy is neutral at these windows; Buy &amp; Hold drifts only tens of dollars. RL is the sole source of material PnL yet carries far higher path volatility and deep drawdowns, consistent with exploiting microstructure noise rather than robust directional edges. Per-step Sharpe and CVaR sit near zero or negative on AU2308 and AU2408, underscoring instability.</p>
+
+        <p><span class="section-lead">Max drawdown markers (per contract):</span></p>
+        <ul>
+          <li>AU2308: MaxDD ≈ -100.9% at step 1,547,033 (equity -2.3k from 255.8k peak) — sharp reversal after over-trading; microstructure noise likely overwhelmed small edges.</li>
+          <li>AU2408: MaxDD ≈ -56.0% at step 215,589 (equity 71.6k from 162.7k peak) — mid-2024 vol/liquidity shift drives sustained drawdown.</li>
+          <li>AU2509: MaxDD ≈ -144.7% at step 181,786 (equity -44.7k from ~100k peak) — leverage-like swings early; later recovery yields positive PnL but concentrates risk up front.</li>
+        </ul>
+
+        <p><span class="section-lead">ML vs. market interpretation:</span></p>
+        <ul>
+          <li>High turnover with low average reward on AU2308 resembles market making without spread/impact modeling; adding spread/impact or action penalties aligns incentives with realistic fills.</li>
+          <li>Negative AU2408 likely reflects a vol/liquidity regime shift; rolling-window curricula or cost/vol domain randomization could improve robustness.</li>
+          <li>Positive AU2509 with higher win rate suggests patterns fit later-market dynamics; weighting recent history or sliding windows may help.</li>
+        </ul>
+
+        <h3>9.5 Sensitivity and Ablation Plan</h3>
+        <ul>
+          <li>Costs/turnover: sweep <code>transaction_cost_bps</code> in {5e-4, 1e-3, 2e-3}; add turnover penalty <code>lambda * |Δpos|</code>.</li>
+          <li>Capacity/regularization: compare <code>mlp-big</code> vs <code>gpu-1dcnn</code> with dropout/L2.</li>
+          <li>Reward shaping: add small action penalty or idle bonus to damp churn.</li>
+          <li>Data regimes: rolling 12M windows ending near target contract plus mixed-history training.</li>
+          <li>Parallelism: use <code>n_envs=2-4</code> once stable to speed wall-clock.</li>
+        </ul>
+
+        <h3>9.6 PnL and Max Drawdown Visualization</h3>
+        <p>The visualization of combined PnL and maximum drawdown for the latest experimental runs (AU2308, AU2408, AU2509) provides a comprehensive view of the system’s risk and reward dynamics. The plot features three distinct lines representing the RL (PPO) agent, the LGBM threshold baseline, and the Buy &amp; Hold strategy, with the legend displayed on the AU2308 panel for clarity. This graphical summary allows for direct comparison of performance across different modeling approaches and market conditions.</p>
+        <p><img src="assets/pnl_maxdd.png" alt="PnL and drawdown" style="width:100%; max-width:1000px; border:1px solid #d9d6cf;" /></p>
+        <p>From the visualization, it is evident that the LGBM baseline maintains a nearly flat equity curve, ending close to the initial value of 100k, which underscores its stability and lack of directional bias under the tested conditions. In contrast, the RL agent exhibits pronounced swings in equity, reflecting its ability to exploit short-term micro-moves but also its exposure to higher path risk. The Buy &amp; Hold strategy generally follows the underlying contract trend, with modest gains or losses depending on the market direction. Notably, the RL agent achieves a significant lift on AU2509, while suffering collapses in AU2408 and experiencing whipsaw behavior on AU2308. These outcomes highlight the regime-dependent nature of RL-driven trading and the importance of robust risk controls.</p>
+        <p>Maximum drawdown markers on the plot further illustrate the risk profile of each strategy. For AU2308, the maximum drawdown occurs at step 1,547,033, reaching -100.9%. AU2408’s drawdown peaks at step 215,589 with a value of -56.0%, while AU2509 experiences its largest drawdown at step 181,786, plunging to -144.7%. These markers serve as critical indicators for evaluating the resilience of each approach and for guiding future improvements in risk management and model regularization.</p>
+      </section>
+
+      <section id="compare">
+        <h2>10. Comparative Perspective (Baselines vs. RL)</h2>
+        <p>The LightGBM baseline offers a low-turnover, stable directional control against which capacity and overfit can be judged, while simple heuristics such as buy-and-hold or moving-average crosses provide bounds for passive and reactive strategies. Mixed PPO performance shows that any RL advantage is regime-dependent, making baselines essential for calibration and attribution.</p>
+      </section>
+
+      <section id="repro">
+        <h2>11. Reproducibility</h2>
+        <h3>11.1 Config-Driven Runs</h3>
+        <p>The file <code>configs/ppo_params.example.json</code> documents hyperparameters, CSV selection and validation, and risk fields, and configs are snapshotted into each run; LightGBM tuning persists to <code>configs/lgbm_params.json</code> for reproducibility.</p>
+        <h3>11.2 CSV Selection and Validation</h3>
+        <p>CSV selection relies on <code>csv_glob</code>, <code>csv_files</code>, and <code>csv_min_rows</code>; when <code>--csv</code> is omitted the runner auto-selects the first valid CSV and logs OK/BAD lists.</p>
+        <h3>11.3 Example Commands (PowerShell)</h3>
+        <pre><code>python scripts/run_full_experiment.py --timesteps 200000 --window 16 --device cuda
+  python src/generate_report.py</code></pre>
+      </section>
+
+      <section id="limits">
+        <h2>12. Limitations and Future Work</h2>
+        <p>Slippage and latency are approximated, so live fills may diverge from backtests. Non-stationarity requires retraining and diversified windows, and although sweeps and early stopping mitigate overfit they do not remove it. Data quality still merits inspection of <code>equity.csv</code> and <code>trades.csv</code> per run. High turnover calls for explicit caps and action smoothing, and future steps include turnover penalties, spread and impact models, and broader macro or sentiment features.</p>
+      </section>
+
+      <section id="conclusion" style="page-break-before: always;">
+        <h2>Conclusion</h2>
+        <p>This research report presents the comprehensive development and evaluation of a modular intelligent trading system for gold futures, integrating both supervised learning (LightGBM) and reinforcement learning (PPO). Throughout the project, we designed a flexible, configuration-driven pipeline that supports reproducibility, risk management, and rapid experimentation. The system was rigorously tested using a walk-forward protocol, with training, validation, and testing conducted on distinct gold futures contracts to assess generalization and regime sensitivity.</p>
+        <p>Key achievements include the successful implementation of a Gym-compatible trading environment, robust feature engineering, and the deployment of advanced risk controls such as transaction cost modeling, drawdown and volatility gates, and turnover accounting. The PPO agent demonstrated strong performance in certain market regimes, notably on AU2505, while the LightGBM baseline provided a stable reference for comparison. The system’s modularity and automated reporting tools have enabled transparent and auditable research workflows.</p>
+        <p>However, several challenges were identified during the study. The RL agent exhibited regime sensitivity, with negative returns on AU2305 and AU2405, highlighting the risk of overfitting and the need for more robust regularization and turnover control. High turnover and path volatility remain concerns, and the effectiveness of risk gates in curbing excessive trading frequency was limited. Data quality and non-stationarity also posed challenges, requiring careful preprocessing and ongoing validation.</p>
+        <p>Looking forward, future development will focus on enhancing the robustness and adaptability of the system. This includes implementing more sophisticated reward shaping, explicit turnover penalties, and spread/impact modeling to better align incentives with realistic trading conditions. Expanding the feature set to include macroeconomic and sentiment indicators, diversifying training windows, and broadening benchmark comparisons will further contextualize RL value. Continued emphasis on reproducibility, transparency, and risk management will ensure the system remains relevant and effective in evolving financial markets.</p>
+      </section>
+
+      <section id="references" style="page-break-before: always;">
+        <h2>References</h2>
+        <ul>
+          <li>Stable-Baselines3: PPO implementation and best practices. <a href="https://github.com/DLR-RM/stable-baselines3">https://github.com/DLR-RM/stable-baselines3</a></li>
+          <li>FinRL: Open-source RL trading library with baselines and risk-aware backtesting. <a href="https://github.com/AI4Finance-Foundation/FinRL">https://github.com/AI4Finance-Foundation/FinRL</a></li>
+          <li>LightGBM: Gradient boosting framework with callbacks/early stopping. <a href="https://github.com/microsoft/LightGBM">https://github.com/microsoft/LightGBM</a></li>
+          <li>mlfinlab: Financial ML metrics, labeling, and backtesting tooling. <a href="https://github.com/hudson-and-thames/mlfinlab">https://github.com/hudson-and-thames/mlfinlab</a></li>
+          <li>PPO (Schulman et al., 2017): <a href="https://arxiv.org/abs/1707.06347">https://arxiv.org/abs/1707.06347</a></li>
+          <li>CVaR/drawdown-sensitive RL (Tamar et al., 2015): <a href="https://arxiv.org/abs/1502.05469">https://arxiv.org/abs/1502.05469</a></li>
+        </ul>
+      </section>
+    </main>
+    <script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+  </body>
+  </html>

@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "note": "此文件为 PPO 训练示例配置。JSON 不支持注释，因此使用 meta 描述字段含义。",
+    "docs": "查看 configs/CONFIGS.md 获取更详细的字段说明与示例。"
+  },
+  "timesteps": 120000,
+  "algo_kwargs": {
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "extra": {
+      "enable_vol_gate": true,
+      "vol_gate_quantile": 0.9,
+      "max_drawdown_cap": -0.1
+    }
+  },
+  "n_steps": 8192,
+  "batch_size": 2048,
+  "preset": "gpu-1dcnn",
+  "device": "cuda",
+  "n_envs": 1,
+  "policy_kwargs": {
+    "features_extractor_class": "TimeCNNExtractor",
+    "features_extractor_kwargs": {
+      "window": 64,
+      "conv_channels": [64, 128],
+      "kernel_sizes": [7, 5],
+      "strides": [1, 1],
+      "fc_dim": 512
+    },
+    "net_arch": {"pi": [512, 256], "vf": [512, 256]}
+  },
+  "csv_glob": "data/futures/AU22*.csv",
+  "csv_min_rows": 50,
+  "csv_files": [
+    "data/futures/AU2201.csv",
+    "data/futures/AU2202.csv",
+    "data/futures/AU2203.csv"
+  ],
+  "extra": {
+    "transaction_cost_bps": 0.00005,
+    "reward_scale": 3.0,
+    "seed": 123
+  }
+}

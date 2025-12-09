@@ -1,0 +1,13 @@
+{
+  "ma_short": 8,
+  "ma_long": 24,
+  "ma_long_short": false,
+  "cost_bps": 0.01,
+  "vol_quantile": 0.9,
+  "sensitivity": true,
+  "variants": [
+    { "name": "MA q=0.95", "vol_quantile": 0.95 },
+    { "name": "MA cost=0.5bps", "cost_bps": 0.5 },
+    { "name": "MA long/short", "ma_long_short": true }
+  ]
+}

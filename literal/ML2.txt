@@ -1,0 +1,318 @@
+A Modular Intelligent Trading System for Gold Futures
+Group members：Bai Zhiyuan Tang Sihao
+Yang Wanlin Yang Yijie
+November 2025
+Content
+S J T U
+Chapter 1
+Motivation
+Chapter 2
+System Design
+Chapter 3
+Model & Training
+Chapter 4
+Expectations & Evaluation
+S J T U 01 MOTIVATION
+S J T U
+Motivation – Why Gold Futures?
+Global trading with high volatility
+Sufficient trading opportunities
+Single-model strategies often fail
+Requires strict risk control
+Gold Futures trade globally
+with deep liquidity and low
+transaction cost. Volatility of Gold Futures
+provides opportunities for
+machine-learning-based trading. Volatility structure suits learning- based strategies that adapt
+across market regimes. Gold Futures react strongly to
+macro announcements and
+global risk regimes, providing
+frequent opportunities.
+S J T U
+Motivation – Traditional Rule-Based Challenges
+Learning
+systems adapt
+continuously
+and provide
+risk-aware
+decision making.
+Fixed indicators fail
+under regime
+shifts and
+sentiment-driven
+shocks. Hand‑ crafted
+rules miss
+nonlinear patterns
+and cross‑ feature
+interactions
+Data
+Module
+Signal
+Model
+Execution
+Model
+S J T U 02 SYSTEM DESIGN
+S J T U
+System Design – Philosophy and Practice
+Modular
+A modular architecture separates data,
+signals, risk, execution, and evaluation.
+Independence
+• Each module can be improved or
+replaced without modifying the full
+system. Automation
+• Architecture promotes automation,
+transparency, and reproducibility. Risk Aware
+• With clear restrictions in risk, our system
+aims to an interpretable solution.
+Accidents
+Realistic handling of delays, slippage, and
+commissions prevents overestimated performance. Risks
+Risk filtering blocks unsafe trades during periods of
+extreme volatility. Input and Output
+Modules and agents operate sequentially with clear
+I/O contracts. P
+r
+a
+c
+tic
+e
+P
+hilo
+s
+o
+p
+h
+y
+S J T U
+System Design – Model Architecture & Train Loop
+Data
+Module
+Feature
+Agent
+Signal
+Agent
+Risk
+Agent
+Executio
+n Agent
+Backtest
+Module
+Sequential processing isolates failure points and improves
+reproducibility. Unified logging maintains traceability of state, action, and
+outcomes.
+Feature Agent constructs states; Signal Agent outputs
+predictions; Risk Agent filters unsafe signals; Execution Agent
+issues trade orders.
+Agent outputs feed a shared replay buffer; evaluations map into reward
+components for policy updates.
+Obser
+ve
+Propose
+Filter
+Execut
+e
+Evaluat
+e
+Learn
+S J T U 03 MODULE & TRAINING
+S J T U
+Module & Training - Data Module
+Tasks
+•Collects and standardizes
+OHLCV and open interest; •Fixes anomalies
+•Aligns sessions. Target
+Produces reliable streams
+for state construction and
+downstream learning. Not an
+agent
+Deterministic preprocessing
+to avoid training instability.
+S J T U
+Module & Training - Feature Agent & Signal Agent
+Feature Agent
+S
+fr
+t
+o
+a
+m
+te
+in
+C
+d
+o
+i
+n
+ca
+st
+to
+ru
+rs
+ct
+a
+io
+nd
+n
+t–e
+B
+m
+u
+p
+il
+o
+d
+r
+s
+a
+s
+l
+t
+p
+a
+a
+te
+tte
+v
+r
+e
+n
+c
+s
+t
+.ors
+Stability – Outputs compact, informative
+states to stabilize policy learning. Evaluation – Measured by correlation
+with future returns and ideal no-slippage
+backtest PnL.
+Signal Agent
+Prediction – Produces predicted
+returns or directional signals. Signal Quality – Supports
+confidence scores for strength of the
+prediction. Evaluation – Scored by correlation
+with future returns and ideal no￾slippage PnL.
+S J T U
+Module & Training - Risk Agent & Execution Agent
+• Signal Filtering – Blocks trades if
+volatility, drawdown, or market depth
+indicate abnormal risk. • Position Limits – Scales down or
+vetoes signals that exceed exposure or
+turnover thresholds. • Risk Evaluation – Assessed by backtest
+risk metrics such as max drawdown,
+volatility, and tail loss.
+Risk Agent
+• Position Decision – Converts filtered
+signals into concrete position sizes
+based on confidence and risk
+allowance. • Realistic Execution – Simulates
+slippage, fees, and partial fills to
+reflect live-trading behavior. • Replay Logging – Records outcomes as
+tuples (s, a, r, s′) for learning and
+policy updates.
+Execution Agent
+S J T U
+Module & Training - Backtesting Module
+Tasks
+• Computes equity, Sharpe, drawdown, hit‑ rate, and
+cost‑ adjusted returns
+across regimes.
+Target
+• Feeds reward
+components and
+diagnostics back to
+learning loop.
+Not an
+agent •Deterministic evaluator
+for fair comparison and
+ablations.
+Module & Training - Training Process
+Walk-Forward Training – Rolling-window training with
+next-period testing to eliminate look-ahead bias. Experience Replay – Stabilizes learning and captures
+rare shocks; uses target networks for DQN/TD. Reward Shaping – Multi-objective design: profit,
+stability, capital preservation. S J T U
+S J T U
+Module & Training - Training Process
+• Feature & Signal:
+correlation with
+next‑ period returns;
+ideal no‑ slippage PnL
+• Risk: penalties from
+backtest risk ;
+• Execution:
+cost‑ adjusted PnL
+with slippage/fees;
+latency penalties;
+efficiency bonus for
+fills.
+Agent‑ Specific
+Evaluation & Reward
+Design • 2020–2024 includes
+pandemic, inflation
+shocks, and
+geopolitical risks for
+regime diversity. • Hourly or minute bars
+capture intraday
+structure and volatility
+clustering. • Diverse regimes
+improve generalization
+and stress testing.
+Data & Time Range
+• Compared to buy-and- hold and moving- average crossover
+under identical cost
+assumptions. • Target superior risk- adjusted performance:
+higher Sharpe, lower
+drawdown, controlled
+turnover. • Advantages widen
+during volatility spikes
+when agents reduce
+exposure adaptively.
+Benchmarks
+S J T U 04 EXPECTATIONS AND EVALUATION
+S J T U
+Expectations & Evaluation- Expectations
+Higher Risk- Adjusted
+Adaptive
+Exposure in
+Volatility
+Execution
+Efficiency
+Stable
+Learning
+Behavior
+Robustness
+Across
+Regimes
+Expectations & Evaluation-Interpretability
+Record state features,
+proposed/filtered actions,
+rewards, and policy versions. Enable attribution: feature
+gates, action rationales, and
+risk veto reasons. Support debugging, ablations,
+and compliance audits. S J T U
+S J T U
+Expectations & Evaluation-Strengths and Limitations
+Strengths
+Limitations
+• Modular Multi-Agent Design – Clear evaluation for each agent
+enables transparent learning and
+controllable behavior. • Risk-Aware Training – Focuses on
+survival under stress; execution
+modeling reduces backtest
+optimism. • Replay Buffer & Reward
+Decomposition – Supports
+targeted policy improvements and
+interpretable learning.
+• Simulated Execution Microstructure –
+Lacks live order-book dynamics and
+queue modeling. • Limited Feature Space – Excludes
+sentiment, macro text, and broader
+cross-asset context.. • Deep RL Sensitivity – Requires careful
+tuning and regularization to avoid
+instability.
+Expectations & Evaluation-Strengths and Limitations
+• Integrate news sentiment and macro embeddings;
+• Learn feature gates end‑ to‑ end. • Adopt actor‑ critic with risk‑ sensitive objectives;
+• Deploy paper‑ trading to validate latency, slippage, and
+agent coordination in real time. • ……
+S J T U
+Thanks!

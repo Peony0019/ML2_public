@@ -1,0 +1,47 @@
+{
+  "symbol": "AU2201",
+  "csv_path": "data/futures/AU2201.csv",
+  "timesteps": 1500000,
+  "device": "cuda",
+  "preset": "gpu-1dcnn",
+  "n_steps": 16384,
+  "n_envs": 8,
+  "batch_size": 8192,
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_range": 0.2,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "policy_kwargs": {
+    "net_arch": [256, 256, 128],
+    "features_extractor_class": "TimeCNNExtractor",
+    "features_extractor_kwargs": {
+      "n_channels": 8,
+      "kernel_size": 3,
+      "out_channels": 32
+    }
+  },
+  "extra": {
+    "transaction_cost_bps": 0.00005,
+    "reward_scale": 3.0,
+    "seed": 123
+  },
+  "algo_kwargs": {
+    "n_steps": 2048,
+    "batch_size": 4096,
+    "n_epochs": 10,
+    "device": "cuda",
+    "extra": {
+      "enable_vol_gate": true,
+      "vol_gate_quantile": 0.9,
+      "max_drawdown_cap": 0.15
+    }
+  },
+  "eval": {
+    "eval_freq": 10000,
+    "n_eval_episodes": 1
+  }
+}

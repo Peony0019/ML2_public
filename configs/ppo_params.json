@@ -1,0 +1,53 @@
+{
+  "csv_path": "",
+  "out_dir": "results\\rl_split\\au22-2303-2308-2408-2509",
+  "timesteps": 250000,
+  "window": 16,
+  "device": "cuda",
+  "transaction_cost_bps": 0.0005,
+  "reward_scale": 1.0,
+  "seed": 42,
+  "do_eval": false,
+  "n_envs": 1,
+  "policy_kwargs": {
+    "net_arch": {
+      "pi": [
+        64,
+        32
+      ],
+      "vf": [
+        64,
+        32
+      ]
+    }
+  },
+  "algo_kwargs": {
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 8,
+    "learning_rate": 0.00025
+  },
+  "dataset_json": null,
+  "csv_list": [
+    "data\\futures\\AU2201.csv",
+    "data\\futures\\AU2202.csv",
+    "data\\futures\\AU2203.csv",
+    "data\\futures\\AU2204.csv",
+    "data\\futures\\AU2205.csv",
+    "data\\futures\\AU2206.csv",
+    "data\\futures\\AU2207.csv",
+    "data\\futures\\AU2208.csv",
+    "data\\futures\\AU2209.csv",
+    "data\\futures\\AU2210.csv",
+    "data\\futures\\AU2211.csv",
+    "data\\futures\\AU2212.csv",
+    "data\\futures\\AU2301.csv",
+    "data\\futures\\AU2302.csv",
+    "data\\futures\\AU2303.csv"
+  ],
+  "train_end": null,
+  "valid_start": null,
+  "valid_end": null,
+  "test_start": null,
+  "test_end": null
+}
